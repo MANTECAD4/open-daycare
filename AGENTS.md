@@ -68,5 +68,5 @@ OpenDayCare is a Spanish-language (Rioplatense) daycare app with staff and famil
 
 ## MCPs
 
-- Playwright: screenshots and pretty much anything playwright-related must be saved in .playwright-mcp folder
+- Playwright: screenshots and pretty much anything playwright-related must be saved in `.playwright-mcp` folder
 - Context7: use this mcp to fetch up to date documentation about used technologies
