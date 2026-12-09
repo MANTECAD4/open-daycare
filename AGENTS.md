@@ -37,6 +37,36 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 <!-- END:nextjs-agent-feedback -->
 
+## Project
+
+OpenDayCare is a Spanish-language (Rioplatense) daycare app with staff and family roles. The app code is still the `create-next-app` scaffold (`app/layout.tsx`, `app/page.tsx`, `app/globals.css`); there are no feature components or additional routes yet. The design references include login and account screens, but there is no auth, data layer, database, or API route.
+
+## Commands
+
+- `npm run dev` / `npm run build` — Next.js 16 with Turbopack; the build also runs TypeScript.
+- `npm run lint` — ESLint flat config. `references/**` is ignored because it contains generated design artifacts, not app code.
+- `npx tsc --noEmit` — quick typecheck without a full build.
+- No test runner or test script is configured.
+
+## Design references
+
+- `references/pantallas/index.dc.html` indexes 15 standalone screens covering the staff flow (feed, children, notices, account) and family flow (feed, post detail, day summary, account). `references/screenshots/*.png` are snapshots of the same screens.
+- Open the `.dc.html` files directly; `support.js` loads React 18 and Babel from unpkg. They are prototypes: don't import `support.js` or ship the generated HTML; port the screens to React/Tailwind.
+- UI copy is Spanish with voseo ("Publicá", "Ingresá"); match the reference wording. The references use Fredoka for headings and Nunito for body text, while `app/layout.tsx` currently loads Geist.
+
+## Stack quirks
+
+- `cacheComponents` and `partialPrefetching` are enabled in `next.config.ts`; `partialPrefetching` requires `cacheComponents`, so don't disable one alone. Dynamic data requires Suspense boundaries; opt into caching with `use cache`. Read `node_modules/next/dist/docs/` before adding data fetching.
+- `LayoutProps<'/route'>` and `PageProps<'/route'>` are global generated types (`.next/types/routes.d.ts`). Don't import or hand-write them.
+- Tailwind CSS v4 is CSS-first: no `tailwind.config.*` and no PostCSS config. `app/globals.css` imports `tailwindcss` and defines tokens with `@theme`; `next.config.ts` wires the `@tailwindcss/turbopack` loader. Don't add a v3-style config.
+- `@/*` maps to the repo root (`./*`), not `src/`; there is no `src/` directory.
+
+## Spec workflow
+
+- User-invoked skills live in `.agents/skills/spec` and `.agents/skills/spec-impl`; they are hidden from the model and must be invoked explicitly.
+- Specs belong in `specs/NN-slug.md` (none exist yet). `spec-impl` only proceeds when the spec status means Approved and creates a `spec-NN-slug` branch.
+
 ## MCPs
 
-- Playwright screenshots and pretty much anything playwright-related must be saved in .playwright-mcp folder
+- Playwright: screenshots and pretty much anything playwright-related must be saved in .playwright-mcp folder
+- Context7: use this mcp to fetch up to date documentation about used technologies
