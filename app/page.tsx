@@ -1,9 +1,11 @@
 import { PostCard } from "@/components/feed/post-card";
-import { feedPosts, sessionUser } from "@/lib/mock-feed";
+import { AppShell } from "@/components/layout/app-shell";
+import { Sidebar } from "@/components/layout/sidebar";
+import { feedPosts, roomSummary, sessionUser } from "@/lib/mock-feed";
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-[760px] px-4 py-8">
+    <AppShell sidebar={<Sidebar user={sessionUser} room={roomSummary} />}>
       <ul className="flex flex-col gap-4">
         {feedPosts.map((post) => (
           <li key={post.id}>
@@ -11,6 +13,6 @@ export default function Home() {
           </li>
         ))}
       </ul>
-    </main>
+    </AppShell>
   );
 }
