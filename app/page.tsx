@@ -11,7 +11,7 @@ export default function Home() {
       <FeedHeader user={sessionUser} room={roomSummary} />
       <Composer user={sessionUser} />
       <div className="mb-3.5 flex items-center gap-3.5">
-        <span className="text-[12.5px] font-extrabold tracking-[0.8px] text-muted-strong">
+        <span className="font-display text-[11.5px] font-semibold tracking-[0.8px] text-muted-strong sm:text-[12.5px]">
           PUBLICADO HOY
         </span>
         <span className="h-px flex-1 bg-divider" />

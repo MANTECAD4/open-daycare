@@ -23,7 +23,7 @@ export function Sidebar({ user, room }: SidebarProps) {
   return (
     <aside className="sticky top-0 hidden h-screen w-[248px] flex-none flex-col border-r border-line bg-surface px-4 py-6 lg:flex">
       <div className="flex items-center gap-[11px] px-2 pb-[22px] pt-1">
-        <span className="flex size-[38px] flex-none items-center justify-center rounded-xl bg-linear-to-br from-brand-light to-brand text-white">
+        <span className="flex size-[38px] flex-none items-center justify-center rounded-xl bg-linear-[155deg] from-brand-peach to-accent-coral text-white">
           <Sun className="size-[21px]" strokeWidth={2.2} />
         </span>
         <div>

@@ -63,7 +63,7 @@ export function PostCard({ post, currentUser }: PostCardProps) {
       ) : null}
 
       <div className="mt-4 flex items-center gap-3 border-t border-line-soft pt-3.5 sm:gap-[18px]">
-        <span className="flex items-center gap-[7px] text-sm font-bold text-brand-strong">
+        <span className="flex items-center gap-[7px] text-sm font-bold text-brand-warm">
           <Heart className="size-[19px] fill-current" />
           {post.reactions}
         </span>

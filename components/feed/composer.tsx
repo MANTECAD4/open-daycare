@@ -17,7 +17,7 @@ export function Composer({ user }: ComposerProps) {
       <span className="flex-1 text-sm text-placeholder sm:text-[15px]">
         Compartí un momento…
       </span>
-      <span className="flex size-[38px] flex-none items-center justify-center rounded-xl bg-brand-soft text-brand-strong">
+      <span className="flex size-[38px] flex-none items-center justify-center rounded-xl bg-brand-soft text-brand-warm">
         <Camera className="size-[19px]" />
       </span>
     </button>
