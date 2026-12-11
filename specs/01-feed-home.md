@@ -37,13 +37,22 @@ El repo es todavía el scaffold de `create-next-app`: no hay componentes, ni rut
 
 ```ts
 // lib/mock-feed.ts
-export type Accent = "coral" | "sky" | "lavender" | "sand";
+export enum Accent {
+  Coral = "coral",
+  Sky = "sky",
+  Lavender = "lavender",
+  Sand = "sand",
+}
 
-export type PostKind = "logro" | "actividad" | "anuncio";
+export enum PostKind {
+  Achievement = "logro",
+  Activity = "actividad",
+  Announcement = "anuncio",
+}
 
 export type PostAuthor = {
   name: string; // "Mateo", "Anuncio general"
-  initials: string; // "M"; ignorado cuando kind === "anuncio"
+  initials: string; // "M"; ignorado cuando kind === PostKind.Announcement
   accent: Accent;
 };
 
@@ -81,8 +90,9 @@ export const feedPosts: Post[]; // exactamente 3, en orden: logro, actividad, an
 
 Convenciones:
 
-- `kind` decide copy y colores del badge (`LOGRO` / `ACTIVIDAD` / `ANUNCIO`) y si hay bloque de foto.
-- `Accent` mapea 1:1 a los pares fondo/texto de la referencia: `coral` `#F2937A`/`#fff`, `sky` `#A9D9E8`/`#1F7A93`, `lavender` `#CCD8F4`/`#4E72C8`, `sand` `#FBE3D8`/`#D9583C`.
+- `kind` decide copy y colores del badge (`LOGRO` / `ACTIVIDAD` / `ANUNCIO`) y si hay bloque de foto. Se compara siempre contra miembros del enum (`PostKind.Announcement`), nunca contra strings literales.
+- `Accent` mapea 1:1 a los pares fondo/texto de la referencia: `Accent.Coral` → `coral` `#F2937A`/`#fff`, `Accent.Sky` → `sky` `#A9D9E8`/`#1F7A93`, `Accent.Lavender` → `lavender` `#CCD8F4`/`#4E72C8`, `Accent.Sand` → `sand` `#FBE3D8`/`#D9583C`.
+- Los enums son valores de runtime: sus strings (`"logro"`, `"coral"`, …) son el contrato que después consume la DB o la API. Los nombres de los miembros van en inglés; los valores, en español.
 - Horas y fecha son strings de presentación; no hay manejo de fechas ni zona horaria en este spec.
 
 Contrato de componentes:
@@ -154,6 +164,7 @@ Tokens en `app/globals.css` (`@theme`; las fuentes van en `@theme inline` porque
 
 ## Decisions
 
+- **Sí:** `enum` en vez de union types para `PostKind` y `Accent`, con nombres de miembros en inglés y valores en español. Son valores de runtime, así que el badge y el color se resuelven con un lookup por enum en vez de cadenas sueltas.
 - **Sí:** shell compuesto en `app/page.tsx`, no en `app/layout.tsx`. El feed de familia tendrá otro nav; forzar el shell staff en el root layout obligaría a desarmarlo después.
 - **Sí:** `lucide-react` para iconos, con imports nombrados desde `lucide-react`. Turbopack hace tree-shaking; si el bundle se infla o falla la resolución en RSC, se cambia a `lucide-react/icons/<nombre>` (entry points por icono, recomendados por la doc para SSR).
 - **Sí:** tokens semánticos en `@theme` en vez de valores arbitrary en el JSX. Las próximas 14 pantallas comparten la paleta.
