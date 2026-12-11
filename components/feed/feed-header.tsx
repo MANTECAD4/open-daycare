@@ -10,13 +10,13 @@ export function FeedHeader({ user, room }: FeedHeaderProps) {
 
   return (
     <header className="mb-6">
-      <p className="mb-1 text-[12.5px] font-extrabold tracking-[0.8px] text-brand-strong">
+      <p className="mb-1 text-[11.5px] font-extrabold tracking-[0.8px] text-brand-strong sm:text-[12.5px]">
         GUARDERÍA · {room.roomLabel.toUpperCase()}
       </p>
-      <h1 className="font-display text-3xl font-semibold text-ink">
+      <h1 className="font-display text-[26px] font-semibold text-ink sm:text-3xl">
         Buenas, {firstName}
       </h1>
-      <p className="mt-[5px] text-[14.5px] text-muted">
+      <p className="mt-[5px] text-sm text-muted sm:text-[14.5px]">
         {room.childrenCount} niños · {room.dateLabel}
       </p>
     </header>

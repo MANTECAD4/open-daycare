@@ -30,10 +30,10 @@ export function PostBadge({ kind }: PostBadgeProps) {
 
   return (
     <span
-      className={`flex flex-none items-center gap-1.5 rounded-full px-3 py-1.5 ${badge.wrapper}`}
+      className={`flex flex-none items-center gap-1.5 rounded-full px-2.5 py-1 sm:px-3 sm:py-1.5 ${badge.wrapper}`}
     >
       <span className={`size-2 rounded-full ${badge.dot}`} />
-      <span className="text-xs font-extrabold tracking-[0.5px]">
+      <span className="text-[11px] font-extrabold tracking-[0.5px] sm:text-xs">
         {badge.label}
       </span>
     </span>
