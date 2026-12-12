@@ -3,7 +3,8 @@ import { FeedHeader } from "@/components/feed/feed-header";
 import { PostCard } from "@/components/feed/post-card";
 import { AppShell } from "@/components/layout/app-shell";
 import { Sidebar } from "@/components/layout/sidebar";
-import { feedPosts, roomSummary, sessionUser } from "@/lib/mock-feed";
+import { feedPosts } from "@/lib/mock-feed";
+import { roomSummary, sessionUser } from "@/lib/mock-session";
 
 export default function Home() {
   return (

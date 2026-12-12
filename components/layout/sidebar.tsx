@@ -2,7 +2,7 @@ import { Bell, House, LogOut, Plus, Sun, User, Users } from "lucide-react";
 
 import { Avatar } from "@/components/ui/avatar";
 import { Accent } from "@/lib/accent";
-import type { RoomSummary, SessionUser } from "@/lib/mock-feed";
+import type { RoomSummary, SessionUser } from "@/lib/mock-session";
 
 const NAV_ITEMS = [
   { label: "Feed", icon: House, active: true },
