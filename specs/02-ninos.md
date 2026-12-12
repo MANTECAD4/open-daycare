@@ -1,6 +1,6 @@
 # SPEC 02 — Listado de niños
 
-> **Estado:** Approved
+> **Estado:** Implemented
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-11
 > **Objetivo:** Portar `references/pantallas/ninos.dc.html` a la ruta `/ninos` como listado de la sala con buscador en cliente y navegación real entre Feed y Niños.
@@ -186,34 +186,34 @@ Tokens nuevos en `app/globals.css` (`@theme`):
 
 ## Acceptance criteria
 
-- [ ] `npm run build` termina sin errores de TypeScript.
-- [ ] `npm run lint` termina sin errores.
-- [ ] `/` sigue mostrando el feed con sus 3 publicaciones y ahora dice "8 niños".
-- [ ] `/ninos` responde 200 y su título es `OpenDayCare · Niños`; `/` conserva `OpenDayCare · Feed`.
-- [ ] A 1280px, `/ninos` muestra sidebar de 248px y contenido centrado de 880px máximo.
-- [ ] La grilla usa 2 columnas desde 640px y 1 columna por debajo; no hay scroll horizontal a 1280px ni a 390px.
-- [ ] El header muestra "GESTIÓN" en `brand-strong`, el h1 "Niños" en Fredoka y el CTA "Agregar niño" como `button` inerte con icono de suma.
-- [ ] El buscador tiene placeholder "Buscar niño…" y nombre accesible; "sofia" deja solo a Sofía Méndez.
-- [ ] La búsqueda ignora mayúsculas y tildes: "SOFÍA", "sofia" y "Sofia" dan el mismo resultado.
-- [ ] "zzz" no muestra tarjetas y sí el mensaje "No encontramos niños con ese nombre."
-- [ ] El separador muestra "SALA SOLES", una línea y el contador visible: "8 niños" al inicio, "1 niño" al filtrar uno.
-- [ ] Se renderizan 8 tarjetas en este orden: Mateo, Sofía, Benjamín, Valentina, Tomás, Emma, Lucas y Olivia.
-- [ ] Ningún `Child` tiene `ageYears`; todos tienen `birthDate` en ISO y el tipo lo exige.
-- [ ] Las edades se calculan desde `birthDate` contra `referenceDate`: Mateo muestra 3 años, Sofía 2, Valentina 2 y Tomás 3.
-- [ ] Cada tarjeta muestra un avatar de 48px con su inicial y par de color, el nombre en Fredoka 16px y el subtítulo `"N años · …"`.
-- [ ] El subtítulo usa "sin padres vinculados", "1 padre vinculado" o "2 padres vinculados" según corresponda, sin errores de plural.
-- [ ] Solo Mateo, Valentina y Tomás muestran `AlertBadge`; los otros cinco no muestran ningún badge.
-- [ ] El badge es un círculo coral de 28px con un triángulo de alerta, sin texto visible.
-- [ ] El badge de Mateo tiene `title` y `aria-label` "Alergia al maní"; el de Tomás "Alergia a la lactosa"; el de Valentina "Padres sin vincular".
-- [ ] No aparece ningún texto visible "MANÍ", "LACTOSA" ni "VINCULAR" en las tarjetas.
-- [ ] Ninguna tarjeta es enlace ni botón, y ninguna muestra chevron.
-- [ ] En `/ninos`, "Niños" es el único ítem con `aria-current="page"` y el estilo activo; "Feed" es un enlace a `/`.
-- [ ] En `/`, "Feed" es el activo y "Niños" enlaza a `/ninos`.
-- [ ] "Avisos" y "Mi cuenta" siguen siendo botones inertes con `aria-disabled`, y "Nueva publicación" sigue inerte.
-- [ ] No hay hex literales en el JSX nuevo: todos los colores salen de tokens de `@theme`.
-- [ ] `Accent` se importa desde `lib/accent.ts`, `SessionUser`/`RoomSummary`/`referenceDate` desde `lib/mock-session.ts`, y `Child`/`children` desde `lib/mock-children.ts`; no quedan imports de esos símbolos desde `lib/mock-feed.ts`.
-- [ ] `"use client"` aparece únicamente en `components/children/children-directory.tsx`.
-- [ ] Existe `.playwright-mcp/ninos.png` y la pantalla coincide con `references/pantallas/ninos.dc.html` en sidebar, header, buscador, separador, grilla y tarjetas.
+- [x] `npm run build` termina sin errores de TypeScript.
+- [x] `npm run lint` termina sin errores.
+- [x] `/` sigue mostrando el feed con sus 3 publicaciones y ahora dice "8 niños".
+- [x] `/ninos` responde 200 y su título es `OpenDayCare · Niños`; `/` conserva `OpenDayCare · Feed`.
+- [x] A 1280px, `/ninos` muestra sidebar de 248px y contenido centrado de 880px máximo.
+- [x] La grilla usa 2 columnas desde 640px y 1 columna por debajo; no hay scroll horizontal a 1280px ni a 390px.
+- [x] El header muestra "GESTIÓN" en `brand-strong`, el h1 "Niños" en Fredoka y el CTA "Agregar niño" como `button` inerte con icono de suma.
+- [x] El buscador tiene placeholder "Buscar niño…" y nombre accesible; "sofia" deja solo a Sofía Méndez.
+- [x] La búsqueda ignora mayúsculas y tildes: "SOFÍA", "sofia" y "Sofia" dan el mismo resultado.
+- [x] "zzz" no muestra tarjetas y sí el mensaje "No encontramos niños con ese nombre."
+- [x] El separador muestra "SALA SOLES", una línea y el contador visible: "8 niños" al inicio, "1 niño" al filtrar uno.
+- [x] Se renderizan 8 tarjetas en este orden: Mateo, Sofía, Benjamín, Valentina, Tomás, Emma, Lucas y Olivia.
+- [x] Ningún `Child` tiene `ageYears`; todos tienen `birthDate` en ISO y el tipo lo exige.
+- [x] Las edades se calculan desde `birthDate` contra `referenceDate`: Mateo muestra 3 años, Sofía 2, Valentina 2 y Tomás 3.
+- [x] Cada tarjeta muestra un avatar de 48px con su inicial y par de color, el nombre en Fredoka 16px y el subtítulo `"N años · …"`.
+- [x] El subtítulo usa "sin padres vinculados", "1 padre vinculado" o "2 padres vinculados" según corresponda, sin errores de plural.
+- [x] Solo Mateo, Valentina y Tomás muestran `AlertBadge`; los otros cinco no muestran ningún badge.
+- [x] El badge es un círculo coral de 28px con un triángulo de alerta, sin texto visible.
+- [x] El badge de Mateo tiene `title` y `aria-label` "Alergia al maní"; el de Tomás "Alergia a la lactosa"; el de Valentina "Padres sin vincular".
+- [x] No aparece ningún texto visible "MANÍ", "LACTOSA" ni "VINCULAR" en las tarjetas.
+- [x] Ninguna tarjeta es enlace ni botón, y ninguna muestra chevron.
+- [x] En `/ninos`, "Niños" es el único ítem con `aria-current="page"` y el estilo activo; "Feed" es un enlace a `/`.
+- [x] En `/`, "Feed" es el activo y "Niños" enlaza a `/ninos`.
+- [x] "Avisos" y "Mi cuenta" siguen siendo botones inertes con `aria-disabled`, y "Nueva publicación" sigue inerte.
+- [x] No hay hex literales en el JSX nuevo: todos los colores salen de tokens de `@theme`.
+- [x] `Accent` se importa desde `lib/accent.ts`, `SessionUser`/`RoomSummary`/`referenceDate` desde `lib/mock-session.ts`, y `Child`/`children` desde `lib/mock-children.ts`; no quedan imports de esos símbolos desde `lib/mock-feed.ts`.
+- [x] `"use client"` aparece únicamente en `components/children/children-directory.tsx`.
+- [x] Existe `.playwright-mcp/ninos.png` y la pantalla coincide con `references/pantallas/ninos.dc.html` en sidebar, header, buscador, separador, grilla y tarjetas.
 
 ## Decisions
 
