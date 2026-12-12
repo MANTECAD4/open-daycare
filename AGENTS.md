@@ -39,7 +39,7 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 ## Project
 
-OpenDayCare is a Spanish-language (Rioplatense) daycare app with staff and family roles. The app code is still the `create-next-app` scaffold (`app/layout.tsx`, `app/page.tsx`, `app/globals.css`); there are no feature components or additional routes yet. The design references include login and account screens, but there is no auth, data layer, database, or API route.
+OpenDayCare is a Spanish-language (Rioplatense) daycare app with staff and family roles. The staff feed is implemented at `/` (`app/page.tsx`) as a static screen: the `AppShell` + `Sidebar` shell plus `FeedHeader`, `Composer`, `PostCard`, `PostBadge`, and `Avatar` primitives under `components/`, all fed by typed mock data in `lib/mock-feed.ts`. There are no other routes, auth, data layer, database, or API route yet. The palette and shadows live as Tailwind v4 tokens in `app/globals.css` (`@theme`); reach for those tokens instead of hex values.
 
 ## Commands
 
@@ -52,7 +52,7 @@ OpenDayCare is a Spanish-language (Rioplatense) daycare app with staff and famil
 
 - `references/pantallas/index.dc.html` indexes 15 standalone screens covering the staff flow (feed, children, notices, account) and family flow (feed, post detail, day summary, account). `references/screenshots/*.png` are snapshots of the same screens.
 - Open the `.dc.html` files directly; `support.js` loads React 18 and Babel from unpkg. They are prototypes: don't import `support.js` or ship the generated HTML; port the screens to React/Tailwind.
-- UI copy is Spanish with voseo ("Publicá", "Ingresá"); match the reference wording. The references use Fredoka for headings and Nunito for body text, while `app/layout.tsx` currently loads Geist.
+- UI copy is Spanish with voseo ("Publicá", "Ingresá"); match the reference wording. The references use Fredoka for headings and Nunito for body text; `app/layout.tsx` loads both with `next/font/google`, and `app/globals.css` exposes them as `--font-display` / `--font-sans`.
 
 ## Stack quirks
 
@@ -64,7 +64,8 @@ OpenDayCare is a Spanish-language (Rioplatense) daycare app with staff and famil
 ## Spec workflow
 
 - User-invoked skills live in `.agents/skills/spec` and `.agents/skills/spec-impl`; they are hidden from the model and must be invoked explicitly.
-- Specs belong in `specs/NN-slug.md` (none exist yet). `spec-impl` only proceeds when the spec status means Approved and creates a `spec-NN-slug` branch.
+- Specs belong in `specs/NN-slug.md` (currently `01-feed-home.md`). `spec-impl` only proceeds when the spec status means Approved and creates a `spec-NN-slug` branch.
+- Acceptance criteria are verified by the project agent `.opencode/agents/spec-verify.md` (primary mode, vision model). It runs build/lint, checks the code against Context7 docs, captures Playwright screenshots in `.playwright-mcp/`, and only ticks checkboxes it could prove in that session. It never edits app code.
 
 ## MCPs
 
