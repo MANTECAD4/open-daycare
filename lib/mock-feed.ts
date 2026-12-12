@@ -1,9 +1,4 @@
-export enum Accent {
-  Coral = "coral",
-  Sky = "sky",
-  Lavender = "lavender",
-  Sand = "sand",
-}
+import { Accent } from "@/lib/accent";
 
 export enum PostKind {
   Achievement = "logro",

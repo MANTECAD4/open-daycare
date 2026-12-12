@@ -1,7 +1,8 @@
 import { Camera } from "lucide-react";
 
 import { Avatar } from "@/components/ui/avatar";
-import { Accent, type SessionUser } from "@/lib/mock-feed";
+import { Accent } from "@/lib/accent";
+import type { SessionUser } from "@/lib/mock-feed";
 
 type ComposerProps = {
   user: SessionUser;

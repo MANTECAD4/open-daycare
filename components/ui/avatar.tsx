@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Accent } from "@/lib/mock-feed";
+import { Accent } from "@/lib/accent";
 
 const ACCENT_STYLES: Record<Accent, string> = {
   [Accent.Coral]: "bg-accent-coral text-white",
