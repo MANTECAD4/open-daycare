@@ -1,6 +1,6 @@
 # SPEC 01 — Feed del staff como home
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** — (ninguno; es el primer spec del repo)
 > **Fecha:** 2026-12-09
 > **Objetivo:** Portar `references/pantallas/feed.dc.html` a la ruta `/` como feed estático del staff, con el shell de navegación reutilizable, Tailwind v4 y componentes propios.
@@ -144,23 +144,23 @@ Tokens en `app/globals.css` (`@theme`; las fuentes van en `@theme inline` porque
 
 ## Acceptance criteria
 
-- [ ] `npm run build` termina sin errores de TypeScript.
-- [ ] `npm run lint` termina sin errores.
-- [ ] A 1280px de ancho, `/` muestra sidebar de 248px y columna de contenido centrada de 760px máximo.
-- [ ] Por debajo de 1024px la sidebar no se renderiza y no aparece scroll horizontal.
-- [ ] El `<html>` declara `lang="es"` y el título es `OpenDayCare · Feed`.
-- [ ] Los títulos, nombres y labels de sección usan Fredoka; el resto del texto usa Nunito; Geist ya no se carga.
-- [ ] No queda ningún hex literal en el JSX de la app: todos los colores salen de tokens.
-- [ ] La nav marca "Feed" como activo con `aria-current="page"`; los otros tres ítems son inertes.
-- [ ] El header muestra "GUARDERÍA · SALA SOLES", "Buenas, Caro" y "12 niños · martes 17 jun", tomados de `lib/mock-feed.ts`.
-- [ ] El composer muestra el avatar "C", el texto "Compartí un momento…" y el botón de cámara.
-- [ ] Se renderizan 3 publicaciones con badges LOGRO, ACTIVIDAD y ANUNCIO en sus colores respectivos.
-- [ ] La publicación de actividad muestra el placeholder de foto punteado de 200px con su label.
-- [ ] Cada tarjeta muestra "Para: …", su cuerpo, el contador de reacciones con corazón relleno, el de comentarios y "Editar".
-- [ ] El footer del sidebar muestra "Caro Giménez", "Maestra · Soles" y un control con nombre accesible "Cerrar sesión".
-- [ ] Ningún componente de `app/` ni de `components/` usa `"use client"` ni `useState`.
-- [ ] Ningún enlace navega a una ruta inexistente: los CTA y "Editar" son `button` o `href="#"`.
-- [ ] Existe `.playwright-mcp/feed-home.png` y su comparación visual con `references/screenshots/feed.png` no muestra diferencias de estructura, color ni jerarquía.
+- [x] `npm run build` termina sin errores de TypeScript.
+- [x] `npm run lint` termina sin errores.
+- [x] A 1280px de ancho, `/` muestra sidebar de 248px y columna de contenido centrada de 760px máximo.
+- [x] Por debajo de 1024px la sidebar no se renderiza y no aparece scroll horizontal.
+- [x] El `<html>` declara `lang="es"` y el título es `OpenDayCare · Feed`.
+- [x] Los títulos, nombres y labels de sección usan Fredoka; el resto del texto usa Nunito; Geist ya no se carga.
+- [x] No queda ningún hex literal en el JSX de la app: todos los colores salen de tokens.
+- [x] La nav marca "Feed" como activo con `aria-current="page"`; los otros tres ítems son inertes.
+- [x] El header muestra "GUARDERÍA · SALA SOLES", "Buenas, Caro" y "12 niños · martes 17 jun", tomados de `lib/mock-feed.ts`.
+- [x] El composer muestra el avatar "C", el texto "Compartí un momento…" y el botón de cámara.
+- [x] Se renderizan 3 publicaciones con badges LOGRO, ACTIVIDAD y ANUNCIO en sus colores respectivos.
+- [x] La publicación de actividad muestra el placeholder de foto punteado de 200px con su label.
+- [x] Cada tarjeta muestra "Para: …", su cuerpo, el contador de reacciones con corazón relleno, el de comentarios y "Editar".
+- [x] El footer del sidebar muestra "Caro Giménez", "Maestra · Soles" y un control con nombre accesible "Cerrar sesión".
+- [x] Ningún componente de `app/` ni de `components/` usa `"use client"` ni `useState`.
+- [x] Ningún enlace navega a una ruta inexistente: los CTA y "Editar" son `button` o `href="#"`.
+- [x] Existe `.playwright-mcp/feed-home.png` y su comparación visual con `references/screenshots/feed.png` no muestra diferencias de estructura, color ni jerarquía.
 
 ## Decisions
 
