@@ -15,7 +15,9 @@ export default function ChildrenPage() {
   return (
     <AppShell
       width="wide"
-      sidebar={<Sidebar user={sessionUser} room={roomSummary} />}
+      sidebar={
+        <Sidebar user={sessionUser} room={roomSummary} activeItem="children" />
+      }
     >
       <ChildrenHeader />
       <ChildrenDirectory

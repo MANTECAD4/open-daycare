@@ -8,7 +8,11 @@ import { roomSummary, sessionUser } from "@/lib/mock-session";
 
 export default function Home() {
   return (
-    <AppShell sidebar={<Sidebar user={sessionUser} room={roomSummary} />}>
+    <AppShell
+      sidebar={
+        <Sidebar user={sessionUser} room={roomSummary} activeItem="feed" />
+      }
+    >
       <FeedHeader user={sessionUser} room={roomSummary} />
       <Composer user={sessionUser} />
       <div className="mb-3.5 flex items-center gap-3.5">
