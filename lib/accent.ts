@@ -3,4 +3,8 @@ export enum Accent {
   Sky = "sky",
   Lavender = "lavender",
   Sand = "sand",
+  Rose = "rose",
+  Leaf = "leaf",
+  Sun = "sun",
+  Lilac = "lilac",
 }

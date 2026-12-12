@@ -34,6 +34,19 @@
   --color-accent-coral: #f2937a;
   --color-accent-sky: #a9d9e8;
   --color-accent-sky-ink: #1f7a93;
+  --color-accent-rose: #f4b8cc;
+  --color-accent-rose-ink: #c44a7a;
+  --color-accent-leaf: #b9dec4;
+  --color-accent-leaf-ink: #3e8b62;
+  --color-accent-sun: #f4dc8e;
+  --color-accent-sun-ink: #9a7b1e;
+  --color-accent-lilac: #c9b6e8;
+  --color-accent-lilac-ink: #7b5fc0;
+
+  /* Alerts */
+  --color-alert-caution: #d9684a;
+  --color-alert-caution-soft: #fbd8cc;
+
   --color-nav: #6e6359;
   --color-photo: #f4ece1;
   --color-photo-line: #dbcbba;
