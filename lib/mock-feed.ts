@@ -1,9 +1,4 @@
-export enum Accent {
-  Coral = "coral",
-  Sky = "sky",
-  Lavender = "lavender",
-  Sand = "sand",
-}
+import { Accent } from "@/lib/accent";
 
 export enum PostKind {
   Achievement = "logro",
@@ -28,34 +23,6 @@ export type Post = {
   photoLabel?: string;
   reactions: number;
   comments: number;
-};
-
-export type SessionUser = {
-  name: string;
-  initials: string;
-  roleLabel: string;
-  room: string;
-  roomShort: string;
-};
-
-export type RoomSummary = {
-  roomLabel: string;
-  childrenCount: number;
-  dateLabel: string;
-};
-
-export const sessionUser: SessionUser = {
-  name: "Caro Giménez",
-  initials: "C",
-  roleLabel: "Maestra · Soles",
-  room: "Sala Soles",
-  roomShort: "Soles",
-};
-
-export const roomSummary: RoomSummary = {
-  roomLabel: "Sala Soles",
-  childrenCount: 12,
-  dateLabel: "martes 17 jun",
 };
 
 export const feedPosts: Post[] = [

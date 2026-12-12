@@ -1,4 +1,4 @@
-import type { RoomSummary, SessionUser } from "@/lib/mock-feed";
+import type { RoomSummary, SessionUser } from "@/lib/mock-session";
 
 type FeedHeaderProps = {
   user: SessionUser;

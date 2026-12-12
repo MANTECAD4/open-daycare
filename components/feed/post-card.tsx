@@ -7,11 +7,8 @@ import {
 
 import { PostBadge } from "@/components/feed/post-badge";
 import { Avatar } from "@/components/ui/avatar";
-import {
-  PostKind,
-  type Post,
-  type SessionUser,
-} from "@/lib/mock-feed";
+import { PostKind, type Post } from "@/lib/mock-feed";
+import type { SessionUser } from "@/lib/mock-session";
 
 type PostCardProps = {
   post: Post;
