@@ -15,19 +15,21 @@ function normalize(value: string): string {
 
 type ChildrenDirectoryProps = {
   roomLabel: string;
-  children: Child[];
+  kids: Child[];
   referenceDate: string;
 };
 
 export function ChildrenDirectory({
   roomLabel,
-  children,
+  kids: children,
   referenceDate,
 }: ChildrenDirectoryProps) {
   const [query, setQuery] = useState("");
   const normalizedQuery = normalize(query.trim());
   const visibleChildren = normalizedQuery
-    ? children.filter((child) => normalize(child.name).includes(normalizedQuery))
+    ? children.filter((child) =>
+        normalize(child.name).includes(normalizedQuery),
+      )
     : children;
 
   return (
